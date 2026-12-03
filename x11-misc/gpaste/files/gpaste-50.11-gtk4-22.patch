@@ -1,0 +1,17 @@
+diff '--color=auto' -dNur a/tests/clipboard/test-clipboard.c b/tests/clipboard/test-clipboard.c
+--- a/tests/clipboard/test-clipboard.c	2026-10-26 17:46:31.000000000 +0100
++++ b/tests/clipboard/test-clipboard.c	2026-12-03 14:20:18.537689021 +0100
+@@ -3,6 +3,13 @@
+ 
+ #include <gpaste-clipboard.h>
+ 
++#if !GTK_CHECK_VERSION(4, 24, 0)
++G_DEFINE_AUTOPTR_CLEANUP_FUNC(
++    GdkContentFormatsBuilder,
++    gdk_content_formats_builder_unref
++)
++#endif
++
+ static GPasteClipboardContent
+ content_for (gboolean images_support,
+              ...)

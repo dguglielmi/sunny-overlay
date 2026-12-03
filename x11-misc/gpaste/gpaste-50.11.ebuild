@@ -62,6 +62,10 @@ RDEPEND="${DEPEND}
 	)
 "
 
+PATCHES=(
+	"${FILESDIR}"/${P}-gtk4-22.patch
+)
+
 src_prepare() {
 	use vala && vala_setup
 	default
