@@ -16,8 +16,7 @@ S="${WORKDIR}/GPaste-${PV}"
 
 LICENSE="GPL-3"
 SLOT="0"
-# Wait for GNOME 50 in ::gentoo 
-#KEYWORDS="~amd64 ~x86"
+KEYWORDS="~amd64 ~x86"
 IUSE="+gnome +introspection systemd vala"
 
 REQUIRED_USE="
